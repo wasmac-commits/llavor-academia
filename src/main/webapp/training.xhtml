@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/templates/academy-template.xhtml" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
+ <ui:define name="title">#{academyLanguageBean.text['academy.training.title']} · Llavor Academy</ui:define>
+ <ui:define name="styles"><h:outputStylesheet library="llavor" name="css/training.css"/></ui:define>
+ <ui:define name="content">
+  <section class="training-page" aria-labelledby="training-title">
+   <div class="training-heading"><div><span class="training-eyebrow">LLAVOR ACADEMY</span><h1 id="training-title">#{academyLanguageBean.text['academy.training.title']}</h1><p>#{academyLanguageBean.text['academy.training.subtitle']}</p></div>
+    <h:form id="trainingSync"><input type="hidden" name="trainingCsrf" value="#{trainingCatalogBean.csrf}"/><p:commandButton value="#{academyLanguageBean.text['academy.training.refresh']}" icon="pi pi-refresh" action="#{trainingCatalogBean.refresh}" ajax="false" disabled="#{not trainingCatalogBean.syncEnabled}"/></h:form>
+   </div>
+   <nav class="training-breadcrumb" aria-label="#{academyLanguageBean.text['academy.training.navigation']}"><h:link outcome="/training.xhtml" value="#{academyLanguageBean.text['academy.training.units']}"/></nav>
+   <h:panelGroup layout="block" styleClass="training-notice" rendered="#{trainingCatalogBean.failed}"><h:outputText value="#{academyLanguageBean.text['academy.training.unavailable']}"/></h:panelGroup>
+   <h:panelGroup layout="block" styleClass="training-notice" rendered="#{trainingCatalogBean.denied}"><i class="pi pi-lock" aria-hidden="true"></i><h:outputText value="#{academyLanguageBean.text['academy.training.denied']}"/></h:panelGroup>
+   <h:panelGroup layout="block" rendered="#{not trainingCatalogBean.failed and not trainingCatalogBean.denied}">
+    <h:panelGroup layout="block" rendered="#{trainingCatalogBean.showUnits}">
+     <h2>#{academyLanguageBean.text['academy.training.units']}</h2>
+     <h:panelGroup layout="block" rendered="#{empty trainingCatalogBean.units}" styleClass="training-empty"><i class="pi pi-book" aria-hidden="true"></i><h3>#{academyLanguageBean.text['academy.training.empty']}</h3><p>#{academyLanguageBean.text['academy.training.empty_help']}</p></h:panelGroup>
+     <div class="training-card-grid"><ui:repeat value="#{trainingCatalogBean.units}" var="unit"><article class="training-card">
+      <div class="training-card-image"><h:graphicImage value="#{trainingCatalogBean.imageUrl(unit.imageId())}" alt="#{unit.title()}" rendered="#{not empty unit.imageId()}"/><h:panelGroup rendered="#{empty unit.imageId()}"><i class="pi pi-sitemap" aria-hidden="true"></i></h:panelGroup></div>
+      <div class="training-card-body"><span class="training-eyebrow">#{academyLanguageBean.text['academy.training.unit']}</span><h3><h:outputText value="#{unit.title()}"/></h3><p><h:outputText value="#{unit.description()}"/></p><h:link outcome="/training.xhtml" styleClass="training-link" value="#{academyLanguageBean.text['academy.training.view_courses']}"><f:param name="unit" value="#{unit.id()}"/></h:link></div>
+     </article></ui:repeat></div>
+    </h:panelGroup>
+    <h:panelGroup layout="block" rendered="#{not trainingCatalogBean.showUnits and empty trainingCatalogBean.page}">
+     <h2>#{academyLanguageBean.text['academy.training.courses']}</h2><div class="training-card-grid"><ui:repeat value="#{trainingCatalogBean.courses}" var="course"><article class="training-card">
+      <div class="training-card-image"><h:graphicImage value="#{trainingCatalogBean.imageUrl(course.imageId())}" alt="#{course.title()}" rendered="#{not empty course.imageId()}"/><h:panelGroup rendered="#{empty course.imageId()}"><i class="pi pi-cog" aria-hidden="true"></i></h:panelGroup></div>
+      <div class="training-card-body"><div class="training-badges"><span class="training-badge">#{academyLanguageBean.text['academy.training.available']}</span><span class="training-badge access"><i class="pi #{course.acquired() ? 'pi-check-circle' : 'pi-lock'}" aria-hidden="true"></i><h:outputText value="#{academyLanguageBean.text[course.acquired() ? 'academy.training.acquired' : 'academy.training.not_acquired']}"/></span></div>
+       <h3><h:outputText value="#{course.title()}"/></h3><p><h:outputText value="#{course.description()}"/></p><small>#{academyLanguageBean.text['academy.training.version']} <h:outputText value="#{course.version()}"/></small><h:link outcome="/training.xhtml" styleClass="training-link" value="#{academyLanguageBean.text['academy.training.view_structure']}"><f:param name="course" value="#{course.id()}"/></h:link>
+      </div>
+     </article></ui:repeat></div>
+    </h:panelGroup>
+    <h:panelGroup layout="block" rendered="#{not empty trainingCatalogBean.page and empty trainingCatalogBean.content}">
+     <div class="training-course-heading"><h2><h:outputText value="#{trainingCatalogBean.page.course().title()}"/></h2><p><h:outputText value="#{trainingCatalogBean.page.course().description()}"/></p></div>
+     <h:panelGroup layout="block" rendered="#{not trainingCatalogBean.page.course().acquired()}" styleClass="training-notice"><i class="pi pi-lock" aria-hidden="true"></i><h:outputText value="#{academyLanguageBean.text['academy.training.locked_help']}"/></h:panelGroup>
+     <div class="training-module-grid"><ui:repeat value="#{trainingCatalogBean.page.modules()}" var="module"><article class="training-module">
+      <div class="training-module-top"><span class="training-module-number"><h:outputText value="#{module.order()}"><f:convertNumber minIntegerDigits="2" groupingUsed="false"/></h:outputText></span><span class="training-badge"><h:outputText value="#{academyLanguageBean.text[module.welcome() ? 'academy.training.welcome' : 'academy.training.module']}"/></span><i class="pi #{module.accessible() ? 'pi-check-circle' : 'pi-lock'}" aria-label="#{academyLanguageBean.text[module.accessible() ? 'academy.training.acquired' : 'academy.training.locked']}" role="img"></i></div>
+      <h3><h:outputText value="#{module.title()}"/></h3><p><h:outputText value="#{module.subtitle()}"/></p>
+      <h:panelGroup layout="block" rendered="#{module.accessible()}">
+       <ui:repeat value="#{module.videos()}" var="video"><div class="training-resource"><h4><h:outputText value="#{video.title()}"/></h4><p><h:outputText value="#{video.description()}"/></p><p><h:outputText value="#{video.guide()}"/></p><small><h:outputText value="#{video.duration()}"/> · <h:outputText value="#{academyLanguageBean.text[video.optional() ? 'academy.training.optional' : 'academy.training.required']}"/></small></div></ui:repeat>
+       <ul><ui:repeat value="#{module.lessons()}" var="lesson"><li><h:link outcome="/training.xhtml" value="#{lesson.title()}"><f:param name="course" value="#{trainingCatalogBean.page.course().id()}"/><f:param name="llpf" value="#{lesson.id()}"/></h:link></li></ui:repeat></ul>
+      </h:panelGroup>
+     </article></ui:repeat></div>
+    </h:panelGroup>
+    <h:panelGroup layout="block" rendered="#{not empty trainingCatalogBean.content}" styleClass="training-lesson">
+     <h2><h:outputText value="#{trainingCatalogBean.content.title()}"/></h2><p><h:outputText value="#{trainingCatalogBean.content.description()}"/></p>
+     <h3>#{academyLanguageBean.text['academy.training.videos']}</h3><ui:repeat value="#{trainingCatalogBean.content.videos()}" var="video"><article class="training-resource"><h4><h:outputText value="#{video.title()}"/></h4><p><h:outputText value="#{video.description()}"/></p><p><h:outputText value="#{video.guide()}"/></p><small><h:outputText value="#{video.duration()}"/> · <h:outputText value="#{academyLanguageBean.text[video.optional() ? 'academy.training.optional' : 'academy.training.required']}"/></small></article></ui:repeat>
+     <h3>#{academyLanguageBean.text['academy.training.materials']}</h3><ui:repeat value="#{trainingCatalogBean.content.materials()}" var="material"><article class="training-resource"><h4><h:outputText value="#{material.title()}"/></h4><p><h:outputText value="#{material.description()}"/></p><p><h:outputText value="#{material.guide()}"/></p></article></ui:repeat>
+     <section class="training-practice"><h3>#{academyLanguageBean.text['academy.training.practice']}</h3><p><h:outputText value="#{trainingCatalogBean.content.practiceMain()}"/></p><p><h:outputText value="#{trainingCatalogBean.content.practiceSecondary()}"/></p></section>
+     <p><h:outputText value="#{academyLanguageBean.text[trainingCatalogBean.content.evaluable() ? 'academy.training.evaluable' : 'academy.training.not_evaluable']}"/></p>
+    </h:panelGroup>
+   </h:panelGroup>
+  </section>
+ </ui:define>
+</ui:composition>

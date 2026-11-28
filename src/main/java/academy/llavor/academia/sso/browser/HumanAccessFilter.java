@@ -22,6 +22,7 @@ public class HumanAccessFilter implements Filter {
             "/jakarta.faces.resource/css/academy-shell.css.xhtml",
             "/jakarta.faces.resource/css/platform-header.css.xhtml",
             "/jakarta.faces.resource/css/academy-navigation.css.xhtml",
+            "/jakarta.faces.resource/css/training.css.xhtml",
             "/jakarta.faces.resource/images/llavor-header-white.jpg.xhtml",
             "/jakarta.faces.resource/js/academy-shell.js.xhtml",
             "/jakarta.faces.resource/js/header-controls.js.xhtml",
@@ -62,11 +63,12 @@ public class HumanAccessFilter implements Filter {
             if(req.getQueryString()!=null){res.setStatus(400);return;}
             chain.doFilter(req,res);return;
         }
-        if(!path.equals("/")&&!path.equals("/index.xhtml")){res.setStatus(404);return;}
+        boolean training=path.equals("/training.xhtml")||path.equals("/training/image");
+        if(!path.equals("/")&&!path.equals("/index.xhtml")&&!training){res.setStatus(404);return;}
         // The new JSF selector submits to this authenticated view. Its bean checks
         // session CSRF and published language; the existing access check still runs.
-        boolean languagePost=path.equals("/index.xhtml")&&"POST".equals(req.getMethod());
-        if((!read&&!languagePost)||req.getQueryString()!=null){res.setStatus(403);return;}
+        boolean languagePost=(path.equals("/index.xhtml")||path.equals("/training.xhtml"))&&"POST".equals(req.getMethod());
+        if((!read&&!languagePost)||(!training&&req.getQueryString()!=null)||(training&&!trainingQuery(req,path))){res.setStatus(403);return;}
         try{access.check(req);}
         catch(RuntimeException failure){
             if(failure instanceof academy.llavor.academia.sso.SsoClientFailure transientFailure
@@ -83,6 +85,17 @@ public class HumanAccessFilter implements Filter {
         // force Origin:null on navigation POST and make the strict logout fail.
         res.setHeader("Referrer-Policy","strict-origin");
         chain.doFilter(req,res);
+    }
+    private static boolean trainingQuery(HttpServletRequest request,String path){
+        // GET identifiers only choose within the already authenticated aula; never accept a scope/user parameter.
+        if(request.getQueryString()==null)return !path.equals("/training/image");
+        String raw=request.getQueryString();String key=path.equals("/training/image")?"id":"(?:unit|course|llpf)";
+        if(raw.length()>180||!raw.matches(key+"=[0-9a-f-]{36}(?:&"+key+"=[0-9a-f-]{36}){0,2}"))return false;
+        var seen=new java.util.HashSet<String>();for(String pair:raw.split("&")){
+            String[] parts=pair.split("=",-1);if(!seen.add(parts[0]))return false;
+            try{academy.llavor.training.contract.TrainingJson.uuid(parts[1]);}catch(RuntimeException invalid){return false;}
+        }
+        return !path.equals("/training/image")||seen.size()==1;
     }
     private void login(HttpServletRequest req,HttpServletResponse res){
         try{

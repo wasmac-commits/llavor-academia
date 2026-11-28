@@ -1,0 +1,41 @@
+/* Published academic offer. Scoped to the existing industrial Academia shell. */
+.training-page {color:#e8edf5;min-width:0;}
+.training-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;margin:0 0 1.5rem;padding-left:1rem;border-left:5px solid #f0052c;}
+.training-heading h1 {font-size:clamp(1.5rem,3vw,2.35rem);line-height:1.2;margin:.35rem 0 .65rem;}
+.training-heading p,.training-course-heading p {color:#b8c5d4;line-height:1.6;max-width:65ch;}
+.training-eyebrow {font-size:.7rem;font-weight:750;letter-spacing:.12em;color:#b7c7dc;}
+.training-breadcrumb {margin:1rem 0 1.8rem;}
+.training-page a {color:#e6edf7;}
+.training-page a:focus-visible,.training-page button:focus-visible {outline:3px solid #fb7185;outline-offset:4px;}
+.training-page h2 {font-size:1.4rem;margin:1.2rem 0;overflow-wrap:anywhere;}
+.training-page h3,.training-page h4 {overflow-wrap:anywhere;}
+.training-card-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem;}
+.training-card {min-width:0;overflow:hidden;border:1px solid #63758d80;border-radius:16px;background:linear-gradient(150deg,#263342f0,#111b28f5);box-shadow:0 12px 30px #0003;display:flex;flex-direction:column;}
+.training-card-image {height:190px;display:flex;align-items:center;justify-content:center;background:#111b28;border-bottom:3px solid #f0052c;overflow:hidden;}
+.training-card-image img {width:100%;height:100%;object-fit:contain;}
+.training-card-image .pi {font-size:3rem;color:#697f99;}
+.training-card-body {padding:1.25rem;display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:.65rem;min-width:0;}
+.training-card h3 {font-size:1.15rem;line-height:1.4;margin:.35rem 0;color:#fff;}
+.training-card p,.training-module p {color:#bac7d6;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0;}
+.training-card small {color:#b8c5d4;}
+.training-link {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1rem;background:#c90028;border:1px solid #ff5876;border-radius:8px;text-decoration:none;font-weight:650;margin-top:auto;max-width:100%;box-sizing:border-box;}
+.training-link:hover {background:#a50021;}
+.training-badges {display:flex;gap:.5rem;flex-wrap:wrap;}
+.training-badge {display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .6rem;border:1px solid #52667f;border-radius:6px;font-size:.72rem;color:#d1dcea;background:#172432;}
+.training-badge.access {border-color:#905168;color:#f7c9d3;}
+.training-notice {display:flex;align-items:flex-start;gap:.7rem;padding:1rem 1.25rem;background:#263342ed;border:1px solid #63758d;border-left:4px solid #f0052c;border-radius:8px;line-height:1.6;margin:1rem 0;}
+.training-notice .pi {flex:0 0 auto;margin-top:.25rem;}
+.training-empty {padding:clamp(2rem,6vw,5rem) 1.5rem;text-align:center;border:1px solid #52667f;border-radius:16px;background:#16212de8;}
+.training-empty > .pi {font-size:2.5rem;color:#f85877;}
+.training-empty p {color:#b8c5d4;line-height:1.7;}
+.training-module-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1rem;margin:1.5rem 0;}
+.training-module {background:#16212df0;border:1px solid #63758d80;border-radius:12px;padding:1.2rem;min-width:0;}
+.training-module-top {display:flex;align-items:center;gap:.65rem;}
+.training-module-top > .pi {margin-left:auto;color:#b7c7dc;}
+.training-module-number {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;background:#e3002b;border-radius:7px;color:#fff;font-size:1.3rem;font-weight:800;}
+.training-resource {padding:1rem;border:1px solid #52667f;border-radius:9px;background:#202f40;margin:.8rem 0;}
+.training-resource p,.training-lesson > p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;}
+.training-practice {border-left:4px solid #f0052c;background:#263342;padding:1rem 1.25rem;border-radius:8px;}
+.training-practice p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;}
+.training-page .ui-button {min-height:44px;white-space:normal;max-width:100%;}
+@media(max-width:767px){.training-heading {flex-direction:column;gap:.75rem;}.training-card-image {height:180px;}.training-card-grid,.training-module-grid {grid-template-columns:minmax(0,1fr);}.training-page .training-link {width:100%;}.training-notice {padding:1rem;}}

@@ -1,0 +1,144 @@
+ETAPA 23 — Distribución y oferta formativa (26/11/2026)
+
+Arquitectura
+Auditoría previa: stage23-audit.txt. Portal conserva edición/publicación y añade
+disponibilidad por aula. Academia conserva una réplica local de publicaciones
+inmutables y presenta la oferta. Publicación, disponibilidad y adquisición son
+decisiones independientes. No se crean compras, matrículas ni excepciones.
+S01 autentica el intercambio; K01, SSO, M01 y aprovisionamiento no cambian.
+
+Portal
+Administración > Catálogo formativo > Disponibilidad por aula.
+Seleccionar aula existente y una publicación concreta de un curso, marcar su
+disponibilidad y guardar con confirmación. No se elige la última versión por
+defecto. Una publicación posterior no altera la asignación existente.
+Par aula/curso único; FK compuesta asegura que publicación y curso coinciden.
+Historial inmutable de cambios, actor, fecha UTC y revisión. Se muestra el último
+centenar. catalog.manage protege página y servicio; POST/CSRF, revisión esperada
+y bloqueo pesimista de cabecera serializan cambios y evitan sobrescrituras.
+No se asignan automáticamente cursos ni se distribuyen borradores.
+
+Intercambio
+POST /internal/v1/sso/training/catalog, única ruta nueva de la REST cerrada.
+Usa Authorization Bearer con S01, X-Llavor-Sso-Key-Id y X-Llavor-Academy-Id,
+reutilizando validación de transporte, destino, credencial y entorno existente.
+Cuerpo V1 exacto: contractVersion, academyId, classroomId y accessId humano.
+Portal revalida ese acceso y su pertenencia y obtiene aula/Academia autoritativas;
+no acepta userId, roles, destinos ni parámetros comerciales del navegador.
+Respuesta: manifiesto v1 con Portal/Academia/aula, revisión de disponibilidad,
+publicaciones (ID de origen, payload v1/v2 y digest) e imágenes referenciadas.
+SHA-256 del paquete en X-Llavor-Training-Sha256. JSON estricto rechaza duplicados,
+campos desconocidos, versiones/jerarquías/UUID inválidos, payload corrupto y otra
+procedencia. El digest detecta corrupción; autenticidad procede de S01 y TLS.
+La capacidad externa independiente es llavor.training.exchange-enabled en
+Application de ambos WAR, false por defecto. Se preserva llavor.i18n.exchange-enabled.
+No se crean nuevas claves ni permisos de aprovisionamiento.
+
+Imágenes
+Solo se incluyen identificadores/digests presentes en las publicaciones asignadas.
+No hay acceso anónimo a la biblioteca administrativa ni una URL remota arbitraria.
+PNG/JPEG reales, máximo 2 MiB, 6000 px por lado y 16 millones de píxeles; se verifica
+SHA-256, formato, dimensiones y decodificación antes de instalar. Rechazo de
+imágenes extra, ausentes o con digests contradictorios. Límite de paquete 24 MiB,
+64 cursos, 128 imágenes y 5000 elementos por publicación (4 MiB por payload).
+El presupuesto conservador se comprueba antes de materializar un paquete grande;
+si se supera se falla completo, sin truncar la oferta ni reemplazar copia local.
+
+Academia
+Acción explícita Actualizar catálogo, POST con sesión humana revalidada y CSRF.
+No hay sincronización periódica, descarga de arranque, HTTP en getters ni petición
+de catálogo en el render. La revalidación SSO existente por petición se mantiene;
+no hay autorización offline ni cambios en su semántica.
+La descarga usa destino SSO fijado, JSSE nativo, sin redirects/proxies/HTTP logs,
+UTF-8 estricto y lectura limitada, con cancelación ante exceso/timeout.
+La instalación se hace DESPUÉS de la descarga, en una transacción REQUIRES_NEW.
+Bloqueo de identidad local serializa instaladores; validación completa antes de
+mutaciones. Se comprueba Portal de la instancia, Academia fijada y aula local.
+Cabecera por aula apunta mediante FK compuesta a su propio manifiesto. Se conservan
+todos los manifiestos anteriores y un índice de publicaciones ya conocidas.
+Revisión inferior o misma revisión con otros bytes: rechazo. Repetición exacta:
+idempotente. Publicación conocida con otro payload, versión o procedencia: rechazo.
+No se borra la copia anterior ante fallos. Una deshabilitación solo retira el curso
+de la oferta activa cuando se instala el manifiesto siguiente; conserva el historial.
+
+Presentación y protección
+Sidebar añade Catálogo formativo; mantiene Inicio, Mi perfil, Información y Acerca.
+Los enlaces fijos también regresan a index.xhtml desde el catálogo. Se reutilizan
+header blanco/línea roja, fondo industrial, sidebar grafito y menú móvil existentes.
+Tarjetas de unidades/cursos, imágenes locales, versión, disponibilidad y acceso;
+módulos numerados desde 0 con bienvenida, títulos/subtítulos y estado bloqueado.
+UI y CSS nuevos quedan limitados a training.xhtml / .training-page.
+DTOs de oferta separados del payload privado: sin adquisición, nunca contienen
+guías, cuerpos pedagógicos, práctica, LLPF completas ni enlaces de recursos.
+CourseAccessPolicy es el punto central, hoy deniega SIEMPRE. Ni pertenencia,
+profesor, superadmin ni cuenta de desarrollo crean una adquisición.
+Navegación y componentes de LLPF preparados detrás de esa política: vídeos y
+materiales, práctica y evaluación. No se añaden archivos/enlaces multimedia.
+URLs manipuladas no cambian aula/usuario: vienen de HumanSession; se comprueba
+curso instalado/activo y autorización en backend. Imágenes locales exigen la misma
+sesión y revalidación; solo pueden salir de la oferta vigente de esa aula.
+
+Idiomas
+Se reutiliza AcademyLanguageBean y catálogo central actual. Traducciones académicas
+se resuelven por idioma, con fallback español por campo. Sin traducción automática.
+30 claves de interfaz añadidas a los fuentes y al borrador central por importación
+administrativa explícita, conservando existentes y publicación activa. No se publicó
+i18n. Hasta revisión/publicación/Actualización de idiomas, nuevas etiquetas usan
+recuperación española; los idiomas ya publicados no quedan deshabilitados por ellas.
+
+Migraciones y pruebas
+Portal V015: training_distribution_head, training_course_availability,
+training_availability_events y un índice único de identidad curso/publicación.
+Academia V006: training_local_manifests, training_local_heads y
+training_local_publications. Sin duplicar el modelo editorial entero.
+No se modifican migraciones históricas, identidades ni datos académicos existentes.
+Respaldo y evidencia local: target/stage23-migration-verification.json.
+Maven previo a instalación: Portal 974 y Academia 366 pruebas satisfactorias.
+Pruebas agrupadas de versiones fijas, historial, permisos, S01/ámbito, corrupción,
+PNG/JPEG, idiomas, cabecera local/idempotencia/rollback, DTO bloqueado, rutas y XHTML.
+Los dobles de repositorio no se presentan como pruebas reales de concurrencia JTA.
+Las restricciones efectivas y los datos se verifican en MySQL tras la instalación.
+
+Primer curso real (acción del administrador; no se automatiza)
+1. Revisar y guardar el contenido del curso en Portal, incluida base española y
+   módulo 0. Publicar explícitamente el curso para crear su versión editorial.
+2. Disponibilidad por aula: seleccionar aula y esa publicación, marcar disponible
+   y guardar. Elegir otra versión posteriormente requiere una decisión explícita.
+3. Entrar en esa aula de Academia mediante SSO y pulsar Actualizar catálogo.
+4. Catálogo formativo muestra unidad, curso y módulos de la publicación fijada.
+   Sin adquisición real, su contenido pedagógico seguirá bloqueado por diseño.
+5. Revisar las nuevas claves en Administración > Idiomas; publicar i18n solo si
+   se aprueban y usar Actualizar idiomas en Academia para distribuir esa revisión.
+
+Instalación y despliegue completados
+V015 y V006 aplicadas una sola vez con autorización expresa de la etapa.
+Respaldo consistente previo de las 28 tablas originales de Portal y 7 de Academia,
+SHA-256 y dumps de comparación: Llavor Backups/stage23-20261126-221742.
+Datos históricos idénticos tras DDL. Importación i18n posterior conserva todas las
+claves/traducciones previas y la publicación activa 3; borrador revisión 83.
+mysqlcheck de ambas bases correcto. No hay curso publicado ni oferta asignada.
+Capacidad Application llavor.training.exchange-enabled=true en ambos WAR;
+llavor.i18n.exchange-enabled=true conservada.
+Portal RUN: BUILD SUCCESS, 974 pruebas; Academia RUN: BUILD SUCCESS, 366 pruebas;
+cero fallos, errores u omisiones. Los RUN terminaron con código 0 y sin reinicio.
+Las cinco aplicaciones habilitadas; ambas conexiones JDBC con ping satisfactorio.
+Identidades y contextos originales conservados; TODAS las propiedades originales
+comparadas con sus perfiles anteriores, más el único nuevo flag de distribución.
+WARs instalados iguales por SHA-256 a los generados. PraxIA y recursos JDBC
+comparados con el domain.xml previo: idénticos. Sin errores nuevos CDI/JPA.
+HTTP: API técnica anónima 401/no-store; catálogo e imagen locales sin sesión
+redirigen a Portal; intento de elegir otra aula por query 403; CSS nuevo 200;
+página administrativa de disponibilidad sin sesión redirige a login.
+Registros: target/stage23-deployment-portal.log y stage23-deployment-academia.log.
+Evidencia: target/stage23-final-verification.json y stage23-mysqlcheck.log.
+Se solicitó al usuario entrar mediante SSO y pulsar Actualizar catálogo para
+comprobar el recorrido autenticado, sin publicar/asignar contenido para la prueba.
+Al cerrar la verificación técnica aún no se había confirmado esa acción humana;
+no se declara probado el intercambio integral real ni una tarjeta con curso real.
+Los contratos, transporte autenticado e instalación están cubiertos por las pruebas
+agrupadas, y las rutas y persistencia están instaladas/verificadas en el servidor.
+La prueba humana visual en Chrome la realiza el usuario. Con cero publicaciones
+académicas no se crean cursos ficticios para llenar tarjetas ni para comprobar acceso.
+CSS responsivo preparado para 1440/1024/768/390 px, con la shell móvil existente;
+la observación humana de esos anchos y las tarjetas con un primer curso real
+se realiza después de la publicación/asignación expresamente decidida por el usuario.

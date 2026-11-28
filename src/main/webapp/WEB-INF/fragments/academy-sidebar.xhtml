@@ -8,10 +8,11 @@
   <div class="academy-sidebar-navigation">
   <div class="academy-sidebar-heading"><span id="academy-navigation-title">#{academyLanguageBean.text['academy.shell.navigation']}</span></div>
   <nav class="academy-navigation" aria-labelledby="academy-navigation-title">
-   <a href="#inicio" data-academy-view="inicio" aria-current="page"><i class="pi pi-home" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.home']}</span></a>
-   <a href="#perfil" data-academy-view="perfil"><i class="pi pi-user" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.profile']}</span></a>
-   <a href="#informacion" data-academy-view="informacion"><i class="pi pi-info-circle" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.information']}</span></a>
-   <a href="#acerca" data-academy-view="acerca"><i class="pi pi-building" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.about']}</span></a>
+   <a href="#{request.contextPath}/index.xhtml#inicio" data-academy-view="inicio" aria-current="#{facesContext.viewRoot.viewId eq '/training.xhtml' ? 'false' : 'page'}"><i class="pi pi-home" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.home']}</span></a>
+   <a href="#{request.contextPath}/training.xhtml" aria-current="#{facesContext.viewRoot.viewId eq '/training.xhtml' ? 'page' : 'false'}"><i class="pi pi-book" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.training.title']}</span></a>
+   <a href="#{request.contextPath}/index.xhtml#perfil" data-academy-view="perfil"><i class="pi pi-user" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.profile']}</span></a>
+   <a href="#{request.contextPath}/index.xhtml#informacion" data-academy-view="informacion"><i class="pi pi-info-circle" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.information']}</span></a>
+   <a href="#{request.contextPath}/index.xhtml#acerca" data-academy-view="acerca"><i class="pi pi-building" aria-hidden="true"></i><span>#{academyLanguageBean.text['academy.shell.about']}</span></a>
   </nav>
   <section class="academy-units" aria-labelledby="academy-units-title">
    <h2 id="academy-units-title">#{academyLanguageBean.text['academy.shell.units']}</h2>

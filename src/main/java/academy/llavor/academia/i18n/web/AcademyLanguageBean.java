@@ -62,7 +62,7 @@ public class AcademyLanguageBean {
         // Preserve existing published languages. Stage 21 additions use the existing Spanish
         // recovery source until reviewed/published centrally; never render unpublished Valencian.
         boolean ready = snapshot != null && snapshot.version() > 0
-                && snapshot.messages().get("es").keySet().containsAll(AcademyInitialTexts.spanish().keySet().stream().filter(key -> !key.startsWith("academy.shell.")).toList());
+                && snapshot.messages().get("es").keySet().containsAll(AcademyInitialTexts.spanish().keySet().stream().filter(key -> !key.startsWith("academy.shell.")&&!key.startsWith("academy.training.")).toList());
         var names = ready ? snapshot.languages()
                 : Map.of("es", snapshot == null ? AcademyInitialTexts.baseName() : snapshot.languages().get("es"));
         languages = names.entrySet().stream()

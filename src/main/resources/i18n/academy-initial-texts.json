@@ -316,6 +316,186 @@
       "es": "Un espacio para aprender, practicar y desarrollar conocimientos técnicos.",
       "ca-ES-valencia": "Un espai per a aprendre, practicar i desenvolupar coneixements tècnics.",
       "description": "Etapa 21 · preparación para revisión y publicación central; no publicada automáticamente"
+    },
+    {
+      "key": "academy.training.title",
+      "es": "Catálogo formativo",
+      "ca-ES-valencia": "Catàleg formatiu",
+      "description": "Academia · Catálogo formativo · title"
+    },
+    {
+      "key": "academy.training.subtitle",
+      "es": "Formación especializada en tu aula",
+      "ca-ES-valencia": "Formació especialitzada a la teua aula",
+      "description": "Academia · Catálogo formativo · subtitle"
+    },
+    {
+      "key": "academy.training.refresh",
+      "es": "Actualizar catálogo",
+      "ca-ES-valencia": "Actualitza el catàleg",
+      "description": "Academia · Catálogo formativo · refresh"
+    },
+    {
+      "key": "academy.training.navigation",
+      "es": "Navegación del catálogo",
+      "ca-ES-valencia": "Navegació del catàleg",
+      "description": "Academia · Catálogo formativo · navigation"
+    },
+    {
+      "key": "academy.training.units",
+      "es": "Unidades formativas",
+      "ca-ES-valencia": "Unitats formatives",
+      "description": "Academia · Catálogo formativo · units"
+    },
+    {
+      "key": "academy.training.unit",
+      "es": "Unidad formativa",
+      "ca-ES-valencia": "Unitat formativa",
+      "description": "Academia · Catálogo formativo · unit"
+    },
+    {
+      "key": "academy.training.courses",
+      "es": "Cursos",
+      "ca-ES-valencia": "Cursos",
+      "description": "Academia · Catálogo formativo · courses"
+    },
+    {
+      "key": "academy.training.empty",
+      "es": "No hay cursos disponibles en esta aula",
+      "ca-ES-valencia": "No hi ha cursos disponibles en esta aula",
+      "description": "Academia · Catálogo formativo · empty"
+    },
+    {
+      "key": "academy.training.empty_help",
+      "es": "Consulta con la administración para conocer la oferta de esta aula.",
+      "ca-ES-valencia": "Consulta amb l’administració per a conéixer l’oferta d’esta aula.",
+      "description": "Academia · Catálogo formativo · empty_help"
+    },
+    {
+      "key": "academy.training.view_courses",
+      "es": "Consultar cursos",
+      "ca-ES-valencia": "Consulta els cursos",
+      "description": "Academia · Catálogo formativo · view_courses"
+    },
+    {
+      "key": "academy.training.view_structure",
+      "es": "Consultar estructura",
+      "ca-ES-valencia": "Consulta l’estructura",
+      "description": "Academia · Catálogo formativo · view_structure"
+    },
+    {
+      "key": "academy.training.available",
+      "es": "Disponible en el aula",
+      "ca-ES-valencia": "Disponible a l’aula",
+      "description": "Academia · Catálogo formativo · available"
+    },
+    {
+      "key": "academy.training.acquired",
+      "es": "Acceso adquirido",
+      "ca-ES-valencia": "Accés adquirit",
+      "description": "Academia · Catálogo formativo · acquired"
+    },
+    {
+      "key": "academy.training.not_acquired",
+      "es": "Acceso no adquirido",
+      "ca-ES-valencia": "Accés no adquirit",
+      "description": "Academia · Catálogo formativo · not_acquired"
+    },
+    {
+      "key": "academy.training.version",
+      "es": "Versión",
+      "ca-ES-valencia": "Versió",
+      "description": "Academia · Catálogo formativo · version"
+    },
+    {
+      "key": "academy.training.welcome",
+      "es": "Bienvenida",
+      "ca-ES-valencia": "Benvinguda",
+      "description": "Academia · Catálogo formativo · welcome"
+    },
+    {
+      "key": "academy.training.module",
+      "es": "Módulo",
+      "ca-ES-valencia": "Mòdul",
+      "description": "Academia · Catálogo formativo · module"
+    },
+    {
+      "key": "academy.training.locked",
+      "es": "Contenido protegido",
+      "ca-ES-valencia": "Contingut protegit",
+      "description": "Academia · Catálogo formativo · locked"
+    },
+    {
+      "key": "academy.training.locked_help",
+      "es": "Puedes consultar la estructura del curso. El contenido requiere derecho de acceso.",
+      "ca-ES-valencia": "Pots consultar l’estructura del curs. El contingut requerix dret d’accés.",
+      "description": "Academia · Catálogo formativo · locked_help"
+    },
+    {
+      "key": "academy.training.denied",
+      "es": "No tienes acceso a este contenido.",
+      "ca-ES-valencia": "No tens accés a este contingut.",
+      "description": "Academia · Catálogo formativo · denied"
+    },
+    {
+      "key": "academy.training.unavailable",
+      "es": "No se puede consultar el catálogo. Inténtalo de nuevo más tarde.",
+      "ca-ES-valencia": "No es pot consultar el catàleg. Torna-ho a provar més tard.",
+      "description": "Academia · Catálogo formativo · unavailable"
+    },
+    {
+      "key": "academy.training.updated",
+      "es": "Catálogo actualizado.",
+      "ca-ES-valencia": "Catàleg actualitzat.",
+      "description": "Academia · Catálogo formativo · updated"
+    },
+    {
+      "key": "academy.training.sync_failed",
+      "es": "No se pudo actualizar. Se conserva el último catálogo válido.",
+      "ca-ES-valencia": "No s’ha pogut actualitzar. Es conserva l’últim catàleg vàlid.",
+      "description": "Academia · Catálogo formativo · sync_failed"
+    },
+    {
+      "key": "academy.training.videos",
+      "es": "Vídeos",
+      "ca-ES-valencia": "Vídeos",
+      "description": "Academia · Catálogo formativo · videos"
+    },
+    {
+      "key": "academy.training.materials",
+      "es": "Materiales",
+      "ca-ES-valencia": "Materials",
+      "description": "Academia · Catálogo formativo · materials"
+    },
+    {
+      "key": "academy.training.practice",
+      "es": "Práctica transversal",
+      "ca-ES-valencia": "Pràctica transversal",
+      "description": "Academia · Catálogo formativo · practice"
+    },
+    {
+      "key": "academy.training.optional",
+      "es": "Opcional",
+      "ca-ES-valencia": "Opcional",
+      "description": "Academia · Catálogo formativo · optional"
+    },
+    {
+      "key": "academy.training.required",
+      "es": "Obligatorio",
+      "ca-ES-valencia": "Obligatori",
+      "description": "Academia · Catálogo formativo · required"
+    },
+    {
+      "key": "academy.training.evaluable",
+      "es": "LLPF evaluable",
+      "ca-ES-valencia": "LLPF avaluable",
+      "description": "Academia · Catálogo formativo · evaluable"
+    },
+    {
+      "key": "academy.training.not_evaluable",
+      "es": "LLPF no evaluable",
+      "ca-ES-valencia": "LLPF no avaluable",
+      "description": "Academia · Catálogo formativo · not_evaluable"
     }
   ]
 }

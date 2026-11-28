@@ -37,6 +37,7 @@
   closeButton.focus();
  }
  function show(id,focus=false) {
+  if(!panels.length){close(false);return;}
   if(!panels.some(panel=>panel.dataset.academyPanel===id)) id='inicio';
   panels.forEach(panel=>{panel.hidden=panel.dataset.academyPanel!==id;});
   links.forEach(link=>{if(link.dataset.academyView===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
